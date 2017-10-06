@@ -1,3 +1,5 @@
+> [Wiki](Home) ▸ **Permissions**
+
 |                                 | tengu-admin | superuser | add-model | login | admin | write | read | user.self |
 |---------------------------------|:-----------:|:---------:|:---------:|:-----:|:-----:|:-----:|:----:|:---------:|
 | create/remove user              |      X      |           |           |       |       |       |      |           |

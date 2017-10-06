@@ -1,4 +1,4 @@
-# Tengu-API Documentation
+> [Wiki](Home) ▸ **Tengu API**
 
 The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-API. It contains all the calls to use JuJu, excluding calls handling users.
 
