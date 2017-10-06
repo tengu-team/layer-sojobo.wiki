@@ -1,3 +1,6 @@
+[[IMG/logo.png]]
+
+***
 
 * [Home](https://github.com/tengu-team/layer-sojobo/wiki)
 * [Tengu API](https://github.com/tengu-team/layer-sojobo/wiki/tengu)
