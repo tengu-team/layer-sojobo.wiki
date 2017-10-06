@@ -1,7 +1,6 @@
-[[IMG/tengu.png]]
+# Sojobo Wiki
 
-
-# Sojobo-API
+## API documentation
 
 This is the api documentation for the sojobo, the api used in the Tengu-platform. We provide 2 different api's for the sojobo and documentation can be foun don this wiki
 
