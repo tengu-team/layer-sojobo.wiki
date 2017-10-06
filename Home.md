@@ -4,14 +4,14 @@
 
 This is the api documentation for the sojobo, the api used in the Tengu-platform. We provide 2 different api's for the sojobo and documentation can be foun don this wiki
 
-- [Tengu API](https://github.com/tengu-team/layer-sojobo/wiki/tengu)
-- [User API](https://github.com/tengu-team/layer-sojobo/wiki/users)
+- [Tengu API](https://github.com/tengu-team/layer-sojobo/wiki/Tengu-API)
+- [User API](https://github.com/tengu-team/layer-sojobo/wiki/User-API)
 
 We also provide the possibility to add and deploy custom bundles that can be deployed using the following api:
 
-- [Bundles](https://github.com/tengu-team/layer-sojobo/wiki/bundles)
+- [Bundles](https://github.com/tengu-team/layer-sojobo/wiki/Bundles)
 
-A permission matrix for the users on The Tengu Platform is available here : [Permissions](https://github.com/tengu-team/layer-sojobo/wiki/permissions)
+A permission matrix for the users on The Tengu Platform is available here : [Permissions](https://github.com/tengu-team/layer-sojobo/wiki/Permissions)
 
 ##### Tengu
 More information about the Tengu platform can be found [here](https://tengu.io).
