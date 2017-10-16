@@ -8,7 +8,6 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 **Currently, all the calls must be made with BasicAuth in the request!**
 
 ## API Calls
-- [/tengu/login](#login)
 - [/tengu/controllers](#controllers)
 - [/tengu/controllers/[controller]](#controller)
 - [/tengu/controllers/[controller]/models](#models)
@@ -22,23 +21,7 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 - [/tengu/controllers/[controller]/models/[model]/relations](#relations)
 - [/tengu/controllers/[controller]/models/[model]/relations/[application]](#relation-add)
 - [/tengu/controllers/[controller]/models/[model]/relations/[app1]/[app2]](#relation-del)
-- [/tengu/backup](#backup)
 
-## **/tengu/login** <a name="login"></a>
-#### **Request Type**: POST
-* **Description**:
-  Verifies the provided BasicAuth.
-* **Required headers**:
-  - api-key
-  - Content-Type:application/json
-* **Required body**
-
-* **Successful response**:
-  - code: 200
-  - message:
-  ```json
-  "Success"
-  ```
 ## **/tengu/controllers** <a name="controllers"></a>
 #### **Request type**: GET
 * **Description**:
@@ -70,6 +53,25 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
   - type
   - region
   - credentials
+  ```json
+  {
+		"controller"  : "tengutrial",
+		"type"        : "google",
+		"region"      : "europe-west1",
+		"credential" : {
+  "type": "service_account",
+  "project_id": "<Project-id>",
+  "private_key_id": "<private_key_id>",
+  "private_key": "<private_key>",
+  "client_email": "<client_email>",
+  "client_id": "<client_id>",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://accounts.google.com/o/oauth2/token",
+  "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
+  "client_x509_cert_url": "<client_x509_cert_url>"
+}
+	}
+  ```
 * **Successful response**:
   - code: 202
   - message:
@@ -157,6 +159,14 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 * **Required body**:
   - model
   - credential
+    - Credentials will have to be addedd using the User-API
+    -
+```
+{"model": "demo",
+ "credential" : "mycredentials"}
+ # For default credential: do not provide 'credential' key
+ {"model": "demo"}
+```
 * **Successful response**:
   - code: 202
   - message:
@@ -205,6 +215,95 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
   - Content-Type:application/json
 * **Required body**:
   - bundle
+```json
+{"bundle": {
+        "series": "xenial",
+        "applications": {
+            "hadoop-plugin": {
+                "charm": "cs:hadoop-plugin-31"
+            },
+            "hadoop-resourcemanager": {
+                "charm": "cs:hadoop-resourcemanager-33",
+                "num_units": 1,
+                "to": [
+                    "1"
+                ]
+            },
+            "hadoop-namenode": {
+                "charm": "cs:hadoop-namenode-31",
+                "num_units": 1,
+                "to": [
+                    "1"
+                ]
+            },
+            "zeppelin": {
+                "charm": "cs:zeppelin-32",
+                "expose": true,
+                "num_units": 1,
+                "to": [
+                    "0"
+                ]
+            },
+            "spark": {
+                "charm": "cs:spark-56",
+                "num_units": 1,
+                "options": {
+                    "spark_bench_enabled": true
+                },
+                "to": [
+                    "0"
+                ]
+            },
+            "hadoop-slave": {
+                "charm": "cs:hadoop-slave-32",
+                "num_units": 1,
+                "to": [
+                    "0"
+                ]
+            }
+        },
+        "relations": [
+            [
+                "hadoop-namenode:datanode",
+                "hadoop-slave:namenode"
+            ],
+            [
+                "hadoop-plugin:namenode",
+                "hadoop-namenode:namenode"
+            ],
+            [
+                "zeppelin:hadoop",
+                "hadoop-plugin:hadoop-plugin"
+            ],
+            [
+                "hadoop-namenode:namenode",
+                "hadoop-resourcemanager:namenode"
+            ],
+            [
+                "zeppelin:spark",
+                "spark:client"
+            ],
+            [
+                "hadoop-resourcemanager:nodemanager",
+                "hadoop-slave:resourcemanager"
+            ],
+            [
+                "hadoop-plugin:resourcemanager",
+                "hadoop-resourcemanager:resourcemanager"
+            ]
+        ],
+        "machines": {
+            "0": {
+                "series": "xenial",
+                "constraints": "arch=amd64 cpu-cores=1 cpu-power=138 mem=1700 root-disk=10240"
+            },
+            "1": {
+                "series": "xenial",
+                "constraints": "arch=amd64 cpu-cores=1 cpu-power=138 mem=1700 root-disk=10240"
+            }
+        }
+    }}
+```
 * **Successful response**:
   - code: 202
   - message:
@@ -288,6 +387,14 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 * **Optional body**:
   - series
   - target
+  - units
+```json
+{"application" :"mysql",
+"series": "xenial",
+"target": "2",
+"units" : "1"
+}
+```
 * **Successful response**:
   - code: 200
   - message:
@@ -370,6 +477,9 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
   - Content-Type:application/json
 * **Required body**:
   - expose
+```
+{"expose":False}
+```
 * **Successful response**:
   - code: 200
   - message:
@@ -461,6 +571,9 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
   - Content-Type:application/json
 * **Required body**:
   - config
+```json
+{"config": {"http_port" : "80"}}
+```
 * **Successful response**:
   - code: 202
   - message:
@@ -510,6 +623,10 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 * **Optional body**:
   - amount
   - target
+```json
+{"amount": "2", "target":["1", "2"]}
+```
+
 * **Successful response**:
   - code: 202
   - message:
@@ -619,6 +736,15 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 
 * **Optional body**:
   - series
+  - constraints
+```json
+{"series":"xenial",
+ "constraints": {"arch": "amd64",
+                "cores" : "1",
+                "cpu-power": "138",
+                "mem" : "1700",
+                "root-disk": "10240"}}
+```
 * **Successful response**:
     - code: 200
     - message:
@@ -719,6 +845,9 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 * **Required body**:
   - app1
   - app2
+```json
+{"app1": "mysql:db", "app2": "wordpress:db"}
+```
 * **Successful response**:
   - code: 200
   - message:

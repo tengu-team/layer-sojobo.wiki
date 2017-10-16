@@ -5,14 +5,32 @@ The User-API provides user management over all controllers.
 **Currently, all the calls must be made with BasicAuth in the request!**
 
 ## API Calls
+- [/tengu/login](#login)
 - [/users](#users)
 - [/users/[user]](#user)
 - [/users/[user]/ssh](#ssh)
 - [/users/[user]/credentials](#credentials)
+- [/users/[user]/credentials/[credential]](#credential)
 - [/users/[user]/controllers](#controllers)
 - [/users/[user]/controllers/[controller]](#controller)
 - [/users/[user]/controllers/[controller]/models](#models)
 - [/users/[user]/controllers/[controller]/models/[model]](#model)
+
+## **/tengu/login** <a name="login"></a>
+#### **Request Type**: POST
+* **Description**:
+  Verifies the provided BasicAuth.
+* **Required headers**:
+  - api-key
+  - Content-Type:application/json
+* **Required body**
+
+* **Successful response**:
+  - code: 200
+  - message:
+  ```json
+  "Success"
+  ```
 
 ## **/users** <a name="users"></a>
 #### **Request type**: GET
@@ -55,7 +73,7 @@ The User-API provides user management over all controllers.
           ]
         }
       ]
-    }     
+    }
   ]
   ```
 
@@ -68,6 +86,9 @@ The User-API provides user management over all controllers.
 * **Required body**:
   - username
   - password
+```json
+{"username" : "tengu", "password":"Tengu123"}
+```
 * **Successful response**:
   - code: 200
   - message:
@@ -115,7 +136,7 @@ The User-API provides user management over all controllers.
         ]
       }
     ]
-  }    
+  }
   ```
 
 #### **Request type**: PUT
@@ -126,6 +147,9 @@ The User-API provides user management over all controllers.
   - Content-Type:application/json
 * **Required body**:
   - password
+```json
+{"password": "new_password"}
+```
 * **Successful response**:
   - code: 200
   - message:
@@ -165,7 +189,7 @@ The User-API provides user management over all controllers.
   ]
   ```
 
-## **/users/[user]/ssh** <a name="ssh"></a>
+## **/users/[user]/ssh-keys** <a name="ssh"></a>
 #### **Request type**: GET
 * **Description**:
   Gets the SSH-keys of a user.
@@ -179,33 +203,21 @@ The User-API provides user management over all controllers.
   - message:
   ```json
   [
-      "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQDJK2Cw67ZVIUF8XpYUHDY9jzCw7yH9LP4s501pgXQgFUn8ziyovNMdAST8XutgIYi0VVTjNhj4ZuQkwdqfpXBxibNIO9VTowqG0dsgsBLrJs7MhkMk0h/QxdyaV217yD0TSJdJo8X499rPvEuLVDFZzt2SSByuYESYJAuntDaEtMutA7Y2GtbwfCrSyNGqQa4YdbEcvMGWzlzQnQ8urIEljKFk95k+oV1m1GXqhAkai/qrfRGLmGUUreUIJgO06iWdrNfa6YVDMe5jM95YoDSzINLIbjm/+BV41BuLOJxdVLCz43d0zDhbBF4TJEpQUnNCv7V2FeWh3IC/atyB0SBD sebastien@sebastien-PC"
+      "ssh-rsa.......XBxibNIO9VTowqG0dsgsBLrJs7MhkMk0h/......+oV1m1GXqhAkai/qrfRGLmGUUre......QUnNCv7V2FeWh3IC/atyB0SBD tengu@tengu-PC"
   ]
   ```
 
-#### **Request type**: POST
+#### **Request type**: PUT
 * **Description**:
   Adds an SSH-key for a user.
 * **Required headers**:
   - api-key
   - Content-Type:application/json
 * **Required body**:
-  - ssh-key
-* **Successful response**:
-  - code: 202
-  - message:
-  ```json
-  "Process being handeled"
-  ```
-
-#### **Request type**: DELETE
-* **Description**:
-  Removes the users given SSH.
-* **Required headers**:
-  - api-key
-  - Content-Type:application/json
-* **Required body**:
-  - ssh-key
+  - list of ssh-keys that will have to be available for the user(including existing ones).
+```json
+{"ssh-keys": ["ssh-rsa.......XBxibNIO9VTowqG0dsgsBLrJs7MhkMk0h/......+oV1m1GXqhAkai/qrfRGLmGUUre......QUnNCv7V2FeWh3IC/atyB0SBD tengu@tengu-PC"]}
+```
 * **Successful response**:
   - code: 202
   - message:
@@ -227,20 +239,23 @@ The User-API provides user management over all controllers.
   - message:
   ```json
   [
-      {
-          "name": "credential1",
-          "type": "jsonfile",
-          "key": {
-              "file": "{"credential_file1"}"
-          }
-      },
-      {
-          "name": "credential2",
-          "type": "jsonfile",
-          "key": {
-              "file": "{"credential_file2"}"
-          }
-      }
+    {
+        "name": "credential1",
+        "c_type": "google",
+        "credential": {
+      "type": "service_account",
+      "project_id": "<Project-id>",
+      "private_key_id": "<private_key_id>",
+      "private_key": "<private_key>",
+      "client_email": "<client_email>",
+      "client_id": "<client_id>",
+      "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+      "token_uri": "https://accounts.google.com/o/oauth2/token",
+      "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
+      "client_x509_cert_url": "<client_x509_cert_url>"
+    }
+
+    }
   ]
   ```
 
@@ -251,15 +266,64 @@ The User-API provides user management over all controllers.
   - api-key
   - Content-Type:application/json
 * **Required body**:
-  - credentials
+  - credential
   - name
   - c_type
+```json
+{"name" : "my_credentials",
+  "c_type": "google",
+  "credential": {
+"type": "service_account",
+"project_id": "<Project-id>",
+"private_key_id": "<private_key_id>",
+"private_key": "<private_key>",
+"client_email": "<client_email>",
+"client_id": "<client_id>",
+"auth_uri": "https://accounts.google.com/o/oauth2/auth",
+"token_uri": "https://accounts.google.com/o/oauth2/token",
+"auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
+"client_x509_cert_url": "<client_x509_cert_url>"
+} }
+```
 * **Successful response**:
   - code: 202
   - message:
   ```json
   "Process being handeled"
   ```
+
+## **/users/[user]/credentials/[credential]** <a name="credential"></a>
+#### **Request type**: GET
+* **Description**:
+  Gets a specific credential of a user.
+* **Required headers**:
+  - api-key
+  - Content-Type:application/json
+* **Required body**:
+
+* **Successful response**:
+  - code: 202
+  - message:
+  ```json
+      {
+          "name": "credential1",
+          "c_type": "google",
+          "credential": {
+        "type": "service_account",
+        "project_id": "<Project-id>",
+        "private_key_id": "<private_key_id>",
+        "private_key": "<private_key>",
+        "client_email": "<client_email>",
+        "client_id": "<client_id>",
+        "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+        "token_uri": "https://accounts.google.com/o/oauth2/token",
+        "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
+        "client_x509_cert_url": "<client_x509_cert_url>"
+      }
+
+      }
+  ```
+
 
 #### **Request type**: DELETE
 * **Description**:
@@ -268,7 +332,7 @@ The User-API provides user management over all controllers.
   - api-key
   - Content-Type:application/json
 * **Required body**:
-  - name
+
 * **Successful response**:
   - code: 202
   - message:
@@ -284,7 +348,7 @@ The User-API provides user management over all controllers.
   - api-key
   - Content-Type:application/json
 * **Required body**:
-  - access
+
 * **Successful response**:
   - code: 200
   - message:
@@ -344,6 +408,9 @@ The User-API provides user management over all controllers.
   - Content-Type:application/json
 * **Required body**:
   - access = {login | add-model | superuser}
+```
+{"access" : "access_level"}
+```
 * **Successful response**:
   - code: 202
   - message:
@@ -372,6 +439,24 @@ The User-API provides user management over all controllers.
   ]
   ```
 
+#### **Request type**: PUT
+* **Description**:
+    Set the access levels for a user for the given models.
+* **Required headers**:
+  - api-key
+  - Content-Type:application/json
+* **Required body**:
+  - list with dicts:
+```json
+  [{"name" : "modelname", "access" : ["read", "write", "admin"]}]
+```  
+* **Successful response**:
+  - code: 202
+  - message:
+  ```json
+ "Process being handled"
+  ```
+
 ## **/users/[user]/controllers/[controller]/models/[model]** <a name="model"></a>
 #### **Request type**: GET
 * **Description**:
@@ -389,42 +474,4 @@ The User-API provides user management over all controllers.
     "name": "model-name",
     "access": "model access"
   }
-  ```
-
-#### **Request type**: PUT
-* **Description**:
-    Gives a user the given access to a model
-* **Required headers**:
-  - api-key
-  - Content-Type:application/json
-* **Required body**:
-  - access = {read | write | admin}
-* **Successful response**:
-  - code: 200
-  - message:
-  ```json
-  {
-    "name": "model-name",
-    "access": "model access"
-  }
-  ```
-
-#### **Request type**: DELETE
-* **Description**:
-  Removes the user from the model.
-* **Required headers**:
-  - api-key
-  - Content-Type:application/json
-* **Required body**:
-
-* **Successful response**:
-  - code: 200
-  - message:
-  ```json
-  [
-    {
-      "name": "model-name",
-      "access": "model access"
-    }
-  ]
   ```
