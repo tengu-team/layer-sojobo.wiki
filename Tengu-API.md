@@ -121,7 +121,7 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 * **Required body**:
 
 * **Successful response**:
-  - code: 200
+  - code: 202
   - message:
   ```json
   [
