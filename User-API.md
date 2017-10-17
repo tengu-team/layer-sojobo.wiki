@@ -199,7 +199,7 @@ The User-API provides user management over all controllers.
 * **Required body**:
 
 * **Successful response**:
-  - code: 202
+  - code: 200
   - message:
   ```json
   [
@@ -235,13 +235,13 @@ The User-API provides user management over all controllers.
 * **Required body**:
 
 * **Successful response**:
-  - code: 202
+  - code: 200
   - message:
   ```json
   [
     {
         "name": "credential1",
-        "c_type": "google",
+        "type": "google",
         "credential": {
       "type": "service_account",
       "project_id": "<Project-id>",
@@ -271,7 +271,7 @@ The User-API provides user management over all controllers.
   - c_type
 ```json
 {"name" : "my_credentials",
-  "c_type": "google",
+  "type": "google",
   "credential": {
 "type": "service_account",
 "project_id": "<Project-id>",
