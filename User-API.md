@@ -302,12 +302,12 @@ The User-API provides user management over all controllers.
 * **Required body**:
 
 * **Successful response**:
-  - code: 202
+  - code: 200
   - message:
   ```json
       {
           "name": "credential1",
-          "c_type": "google",
+          "type": "jsonfile",
           "credential": {
         "type": "service_account",
         "project_id": "<Project-id>",
