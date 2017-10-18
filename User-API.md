@@ -354,22 +354,15 @@ The User-API provides user management over all controllers.
   - code: 200
   - message:
   ```json
-  [
-      {
-          "controller_name": {
-              "access": "superuser",
-              "models": [
-                  {
-                      "controller": "admin"
-                  },
-                  {
-                      "default": "admin"
-                  }
-              ],
-              "type": "google"
-          }
-      }
-  ]
+ [
+    {
+        "access": "login",
+        "name": "tengutrial",
+        "models": [],
+        "type": "google"
+    }
+]
+
   ```
 
 ## **/users/[user]/controllers/[controller]** <a name="controller"></a>
