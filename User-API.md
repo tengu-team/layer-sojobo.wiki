@@ -441,6 +441,7 @@ The User-API provides user management over all controllers.
   - Content-Type:application/json
 * **Required body**:
   - list with dicts:
+       - acces_levels = {read | write | admin}
 ```json
   [{"name" : "modelname", "access" : "read"}]
 ```  
