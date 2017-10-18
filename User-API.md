@@ -237,7 +237,6 @@ The User-API provides user management over all controllers.
             "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
             "client_x509_cert_url": "<client_x509_cert_url>"}
         } 
-}
 ]
 ```
 
@@ -286,7 +285,6 @@ The User-API provides user management over all controllers.
             "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
             "client_x509_cert_url": "<client_x509_cert_url>"}
         } 
-}
 ]
 ```
 
@@ -351,7 +349,6 @@ The User-API provides user management over all controllers.
             "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
             "client_x509_cert_url": "<client_x509_cert_url>"}
         } 
-}
 ]
   ```
 
