@@ -448,7 +448,7 @@ The User-API provides user management over all controllers.
 * **Required body**:
   - list with dicts:
 ```json
-  [{"name" : "modelname", "access" : ["read", "write", "admin"]}]
+  [{"name" : "modelname", "access" : "read"}]
 ```  
 * **Successful response**:
   - code: 202
