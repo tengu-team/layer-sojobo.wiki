@@ -93,7 +93,7 @@ The User-API provides user management over all controllers.
   - code: 202
   - message:
   ```json
-  "User <username> succesfully created."
+  "User <username> is being created."
   ```
 
 ## **/users/[user]** <a name="user"></a>
