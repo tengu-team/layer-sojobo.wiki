@@ -365,7 +365,8 @@ The User-API provides user management over all controllers.
 * **Successful response**:
   - code: 200
   - message:
-  ```json
+  
+```json
  [
     {
         "access": "login",
@@ -375,7 +376,7 @@ The User-API provides user management over all controllers.
     }
 ]
 
-  ```
+```
 
 ## **/users/[user]/controllers/[controller]** <a name="controller"></a>
 #### **Request type**: GET
@@ -389,7 +390,8 @@ The User-API provides user management over all controllers.
 * **Successful response**:
   - code: 200
   - message:
-  ```json
+  
+```json
   {
       "controller_name": {
           "access": "superuser",
@@ -404,7 +406,7 @@ The User-API provides user management over all controllers.
           "type": "google"
       }
   }
-  ```
+```
 
 #### **Request type**: PUT
 * **Description**:
@@ -414,9 +416,11 @@ The User-API provides user management over all controllers.
   - Content-Type:application/json
 * **Required body**:
   - access = {login | add-model | superuser}
+
 ```
 {"access" : "access_level"}
 ```
+
 * **Successful response**:
   - code: 202
   - message:
@@ -436,14 +440,15 @@ The User-API provides user management over all controllers.
 * **Successful response**:
   - code: 200
   - message:
-  ```json
+  
+```json
   [
     {
       "name": "model-name",
       "access": "model access"
     }
   ]
-  ```
+```
 
 #### **Request type**: PUT
 * **Description**:
@@ -454,15 +459,18 @@ The User-API provides user management over all controllers.
 * **Required body**:
   - list with dicts:
        - acces_levels = {read | write | admin}
+
 ```json
   [{"name" : "modelname", "access" : "read"}]
 ```
+
 * **Successful response**:
   - code: 202
   - message:
-  ```json
+
+```json
  "The model access is being changed"
-  ```
+```
 
 ## **/users/[user]/controllers/[controller]/models/[model]** <a name="model"></a>
 #### **Request type**: GET
@@ -476,9 +484,10 @@ The User-API provides user management over all controllers.
 * **Successful response**:
   - code: 200
   - message:
-  ```json
+  
+```json
   {
     "name": "model-name",
     "access": "model access"
   }
-  ```
+```
