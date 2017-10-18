@@ -90,7 +90,7 @@ The User-API provides user management over all controllers.
 {"username" : "tengu", "password":"Tengu123"}
 ```
 * **Successful response**:
-  - code: 200
+  - code: 202
   - message:
   ```json
   "User <username> succesfully created."
@@ -166,7 +166,7 @@ The User-API provides user management over all controllers.
 * **Required body**:
 
 * **Successful response**:
-  - code: 200
+  - code: 202
   - message:
   ```json
   [
