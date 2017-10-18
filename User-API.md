@@ -221,11 +221,12 @@ The User-API provides user management over all controllers.
   - code: 200
   - message:
   ```json
-  [
+[
     {
-        "name": "credential1",
-        "type": "google",
-        "credential": {
+        "type": "jsonfile",
+        "name": "mijn_credentials",
+        "key": {
+            "file": {
       "type": "service_account",
       "project_id": "<Project-id>",
       "private_key_id": "<private_key_id>",
@@ -235,11 +236,10 @@ The User-API provides user management over all controllers.
       "auth_uri": "https://accounts.google.com/o/oauth2/auth",
       "token_uri": "https://accounts.google.com/o/oauth2/token",
       "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
-      "client_x509_cert_url": "<client_x509_cert_url>"
+      "client_x509_cert_url": "<client_x509_cert_url>"}
+        }
     }
-
-    }
-  ]
+]
   ```
 
 #### **Request type**: POST
@@ -274,9 +274,10 @@ The User-API provides user management over all controllers.
   ```json
 [
     {
-        "name": "credential1",
-        "type": "google",
-        "credential": {
+        "type": "jsonfile",
+        "name": "mijn_credentials",
+        "key": {
+            "file": {
       "type": "service_account",
       "project_id": "<Project-id>",
       "private_key_id": "<private_key_id>",
@@ -286,9 +287,8 @@ The User-API provides user management over all controllers.
       "auth_uri": "https://accounts.google.com/o/oauth2/auth",
       "token_uri": "https://accounts.google.com/o/oauth2/token",
       "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
-      "client_x509_cert_url": "<client_x509_cert_url>"
-    }
-
+      "client_x509_cert_url": "<client_x509_cert_url>"}
+        }
     }
   ]
   ```
@@ -306,23 +306,23 @@ The User-API provides user management over all controllers.
   - code: 200
   - message:
   ```json
-      {
-          "name": "credential1",
-          "type": "jsonfile",
-          "credential": {
-        "type": "service_account",
-        "project_id": "<Project-id>",
-        "private_key_id": "<private_key_id>",
-        "private_key": "<private_key>",
-        "client_email": "<client_email>",
-        "client_id": "<client_id>",
-        "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-        "token_uri": "https://accounts.google.com/o/oauth2/token",
-        "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
-        "client_x509_cert_url": "<client_x509_cert_url>"
-      }
-
-      }
+    {
+        "type": "jsonfile",
+        "name": "mijn_credentials",
+        "key": {
+            "file": {
+      "type": "service_account",
+      "project_id": "<Project-id>",
+      "private_key_id": "<private_key_id>",
+      "private_key": "<private_key>",
+      "client_email": "<client_email>",
+      "client_id": "<client_id>",
+      "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+      "token_uri": "https://accounts.google.com/o/oauth2/token",
+      "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
+      "client_x509_cert_url": "<client_x509_cert_url>"}
+        }
+    }
   ```
 
 
@@ -335,10 +335,28 @@ The User-API provides user management over all controllers.
 * **Required body**:
 
 * **Successful response**:
-  - code: 202
+  - code: 200
   - message:
   ```json
-  "Process being handeled"
+[
+    {
+        "type": "jsonfile",
+        "name": "mijn_credentials",
+        "key": {
+            "file": {
+      "type": "service_account",
+      "project_id": "<Project-id>",
+      "private_key_id": "<private_key_id>",
+      "private_key": "<private_key>",
+      "client_email": "<client_email>",
+      "client_id": "<client_id>",
+      "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+      "token_uri": "https://accounts.google.com/o/oauth2/token",
+      "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
+      "client_x509_cert_url": "<client_x509_cert_url>"}
+        }
+    }
+]
   ```
 
 ## **/users/[user]/controllers** <a name="controllers"></a>
