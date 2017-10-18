@@ -479,7 +479,7 @@ For default credential: do not provide 'credential' key
 * **Required body**:
   - expose
 ```
-{"expose":False}
+{"expose": false}
 ```
 * **Successful response**:
   - code: 200
