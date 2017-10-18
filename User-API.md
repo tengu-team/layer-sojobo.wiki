@@ -300,7 +300,7 @@ The User-API provides user management over all controllers.
 * **Successful response**:
   - code: 200
   - message:
-  ```json
+
 ```json
 {
     "name" : "mijn_credentials",
@@ -333,7 +333,8 @@ The User-API provides user management over all controllers.
 * **Successful response**:
   - code: 200
   - message:
-  ```json
+  
+```json
 [
     {"name" : "mijn_credentials",
      "type": "google",
@@ -350,7 +351,7 @@ The User-API provides user management over all controllers.
             "client_x509_cert_url": "<client_x509_cert_url>"}
         } 
 ]
-  ```
+```
 
 ## **/users/[user]/controllers** <a name="controllers"></a>
 #### **Request type**: GET
