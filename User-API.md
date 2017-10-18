@@ -169,24 +169,7 @@ The User-API provides user management over all controllers.
   - code: 202
   - message:
   ```json
-  [
-    {
-      "name": "username",
-      "controllers": [
-        {
-          "name": "controller-name",
-          "type": "controller-type",
-          "access": "controller access",
-          "models": [
-            {
-              "name": "model-name",
-              "access": "model access"
-            }
-          ]
-        }
-      ]
-    }
-  ]
+"User <username> is being removed"
   ```
 
 ## **/users/[user]/ssh-keys** <a name="ssh"></a>
