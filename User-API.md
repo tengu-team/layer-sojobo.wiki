@@ -269,10 +269,28 @@ The User-API provides user management over all controllers.
 } }
 ```
 * **Successful response**:
-  - code: 202
+  - code: 200
   - message:
   ```json
-  "Process being handeled"
+[
+    {
+        "name": "credential1",
+        "type": "google",
+        "credential": {
+      "type": "service_account",
+      "project_id": "<Project-id>",
+      "private_key_id": "<private_key_id>",
+      "private_key": "<private_key>",
+      "client_email": "<client_email>",
+      "client_id": "<client_id>",
+      "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+      "token_uri": "https://accounts.google.com/o/oauth2/token",
+      "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
+      "client_x509_cert_url": "<client_x509_cert_url>"
+    }
+
+    }
+  ]
   ```
 
 ## **/users/[user]/credentials/[credential]** <a name="credential"></a>
