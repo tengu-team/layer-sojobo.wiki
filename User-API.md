@@ -409,7 +409,7 @@ The User-API provides user management over all controllers.
   - code: 202
   - message:
   ```json
-  "Process being handeled"
+  "The user's access is being changed"
   ```
 
 ## **/users/[user]/controllers/[controller]/models** <a name="models"></a>
@@ -448,7 +448,7 @@ The User-API provides user management over all controllers.
   - code: 202
   - message:
   ```json
- "Process being handled"
+ "The model access is being changed"
   ```
 
 ## **/users/[user]/controllers/[controller]/models/[model]** <a name="model"></a>
