@@ -58,18 +58,8 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
 		"controller"  : "tengutrial",
 		"type"        : "google",
 		"region"      : "europe-west1",
-		"credential" : {
-  "type": "service_account",
-  "project_id": "<Project-id>",
-  "private_key_id": "<private_key_id>",
-  "private_key": "<private_key>",
-  "client_email": "<client_email>",
-  "client_id": "<client_id>",
-  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-  "token_uri": "https://accounts.google.com/o/oauth2/token",
-  "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
-  "client_x509_cert_url": "<client_x509_cert_url>"}
-	}
+		"credential" : "my-credentials"
+}
 ```
 
 * **Successful response**:
@@ -162,9 +152,9 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
     - Credentials will have to be addedd using the User-API
 ```json
 {"model": "demo",
- "credential" : "mycredentials"}
+ "credential" : "my-credentials"}
 ```
-For default credential: do not provide 'credential' key
+For default credential: do not provide 'credential' key // At the moment this is not yet implemented
 ```json
  {"model": "demo"}
 ```
