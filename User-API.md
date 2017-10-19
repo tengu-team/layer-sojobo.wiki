@@ -266,26 +266,11 @@ The User-API provides user management over all controllers.
 ```
 
 * **Successful response**:
-  - code: 200
+  - code: 202
   - message:
 
 ```json
-[
-    {"name" : "mijn_credentials",
-     "type": "google",
-     "credential": {
-            "type": "service_account",
-            "project_id": "<Project-id>",
-            "private_key_id": "<private_key_id>",
-            "private_key": "<private_key>",
-            "client_email": "<client_email>",
-            "client_id": "<client_id>",
-            "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-            "token_uri": "https://accounts.google.com/o/oauth2/token",
-            "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
-            "client_x509_cert_url": "<client_x509_cert_url>"}
-        } 
-]
+"Credentials are being created"
 ```
 
 ## **/users/[user]/credentials/[credential]** <a name="credential"></a>
@@ -331,26 +316,11 @@ The User-API provides user management over all controllers.
 * **Required body**:
 
 * **Successful response**:
-  - code: 200
+  - code: 202
   - message:
   
 ```json
-[
-    {"name" : "mijn_credentials",
-     "type": "google",
-     "credential": {
-            "type": "service_account",
-            "project_id": "<Project-id>",
-            "private_key_id": "<private_key_id>",
-            "private_key": "<private_key>",
-            "client_email": "<client_email>",
-            "client_id": "<client_id>",
-            "auth_uri": "https://accounts.google.com/o/oauth2/auth",
-            "token_uri": "https://accounts.google.com/o/oauth2/token",
-            "auth_provider_x509_cert_url": "<auth_provider_x509_cert_url>",
-            "client_x509_cert_url": "<client_x509_cert_url>"}
-        } 
-]
+"Credentials are being removed"
 ```
 
 ## **/users/[user]/controllers** <a name="controllers"></a>
