@@ -134,9 +134,11 @@ The Tengu-API is a blueprint, automaticaly deployed when installing the Sojobo-A
   - message:
   ```json
   [
+    {
       "controller",
       "default",
       "model3-name"
+    }
   ]          
   ```
 
