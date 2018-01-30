@@ -733,10 +733,10 @@ For default credential: do not provide 'credential' key // At the moment this is
 ```json
 {"series":"xenial",
  "constraints": {"arch": "amd64",
-                "cores" : "1",
-                "cpu-power": "138",
-                "mem" : "1700",
-                "root-disk": "10240"}}
+                "cores" : 1,
+                "cpu-power": 138,
+                "mem" : 1700,
+                "root-disk": 10240}}
 ```
 * **Successful response**:
     - code: 200
