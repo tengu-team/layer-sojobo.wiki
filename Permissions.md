@@ -17,7 +17,7 @@
 | Get credentials of user           |    **X**    |     **X**     |   **X**   |           |       |    **X**    |
 | Add credential for user           |    **X**    |     **X**     |   **X**   |           |       |    **X**    |
 | Delete credential of user         |    **X**    |     **X**     |   **X**   |           |       |    **X**    |
-| Get access of controllers of user |    **X**    |     **X**     |           |           |       |    **X**    |
+| Get access of controllers of user |    **X**    |     **X**     |   **X***  |           |       |    **X**    |
 | Get access of controller of user  |    **X**    |     **X**     |   **X**   |           |       |    **X**    |
 | Grant controller access to user   |    **X**    |     **X**     |           |           |       |             |
 | Get access of models of user      |    **X**    |     **X**     |   **X**   |           |       |    **X**    |
